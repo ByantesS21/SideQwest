@@ -71,7 +71,6 @@ function animate() {
         }
     }
 
-    
     particles.forEach(particle => {
         particle.update();
         particle.draw();
