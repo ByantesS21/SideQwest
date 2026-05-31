@@ -1,87 +1,81 @@
-const canvas = document.getElementById('networkCanvas');
-const ctx = canvas.getContext('2d');
+const canvas = document.getElementById("networkCanvas");
+const ctx = canvas.getContext("2d");
 
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
-
-const NUM_PARTICLES = 50; 
-const CONNECTION_DISTANCE = 300; 
-const SPEED = 5; 
-
+const NUM_PARTICLES = 30;
+const CONNECTION_DISTANCE = 300;
+const SPEED = 1;
 
 let particles = [];
 
 class Particle {
-    constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        
-        this.vx = (Math.random() - 0.5) * SPEED;
-        this.vy = (Math.random() - 0.5) * SPEED;
-        
-        this.radius = Math.random() * 4 + 2; 
-    }
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
 
-    draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-        ctx.strokeStyle = '#333333';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-    }
+    this.vx = (Math.random() - 0.5) * SPEED;
+    this.vy = (Math.random() - 0.5) * SPEED;
 
-    update() {
-        this.x += this.vx;
-        this.y += this.vy;
+    this.radius = Math.random() * 4 + 2;
+  }
 
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-    }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = "#333333";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+
+    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+  }
 }
 
 for (let i = 0; i < NUM_PARTICLES; i++) {
-    particles.push(new Particle());
+  particles.push(new Particle());
 }
 
 function animate() {
-    requestAnimationFrame(animate);
-    
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  requestAnimationFrame(animate);
 
-    
-    for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            
-            if (distance < CONNECTION_DISTANCE) {
-                ctx.beginPath();
-                const opacity = 1 - (distance / CONNECTION_DISTANCE); 
-                ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`; 
-                ctx.lineWidth = 1;
-                ctx.moveTo(particles[i].x, particles[i].y);
-                ctx.lineTo(particles[j].x, particles[j].y);
-                ctx.stroke();
-            }
-        }
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance < CONNECTION_DISTANCE) {
+        ctx.beginPath();
+        const opacity = 1 - distance / CONNECTION_DISTANCE;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+        ctx.lineWidth = 1;
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
     }
+  }
 
-    particles.forEach(particle => {
-        particle.update();
-        particle.draw();
-    });
+  particles.forEach((particle) => {
+    particle.update();
+    particle.draw();
+  });
 }
-
 
 animate();
 
-
-window.addEventListener('resize', () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
 });
