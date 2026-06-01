@@ -4,9 +4,9 @@ const ctx = canvas.getContext("2d");
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
-const NUM_PARTICLES = 30;
-const CONNECTION_DISTANCE = 300;
-const SPEED = 1;
+const NUM_PARTICLES = 100;
+const CONNECTION_DISTANCE = 200;
+const SPEED = 2;
 
 let particles = [];
 
@@ -55,6 +55,26 @@ function animate() {
       const dy = particles[i].y - particles[j].y;
       const distance = Math.sqrt(dx * dx + dy * dy);
 
+      const minDistance = particles[i].radius + particles[j].radius;
+      if (distance < minDistance) {
+        const overlap = minDistance - distance;
+        const nx = dx / distance;
+        const ny = dy / distance;
+
+        particles[i].x += (nx * overlap) / 2;
+        particles[i].y += (ny * overlap) / 2;
+        particles[j].x -= (nx * overlap) / 2;
+        particles[j].y -= (ny * overlap) / 2;
+
+        const v1n = particles[i].vx * nx + particles[i].vy * ny;
+        const v2n = particles[j].vx * nx + particles[j].vy * ny;
+
+        particles[i].vx += (v2n - v1n) * nx;
+        particles[i].vy += (v2n - v1n) * ny;
+        particles[j].vx += (v1n - v2n) * nx;
+        particles[j].vy += (v1n - v2n) * ny;
+      }
+
       if (distance < CONNECTION_DISTANCE) {
         ctx.beginPath();
         const opacity = 1 - distance / CONNECTION_DISTANCE;
@@ -72,6 +92,11 @@ function animate() {
     particle.draw();
   });
 }
+
+particles.forEach((particle) => {
+  particle.update();
+  particle.draw();
+});
 
 animate();
 
