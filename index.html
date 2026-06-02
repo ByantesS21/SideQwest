@@ -6,26 +6,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Byantes • Dev</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <nav class="navbar">
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About Me</a></li>
+    <!-- <nav class="navbar">
+        <div class="nav-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <a href="mailto:byantessavage@gmail.com">byantessavage@gmail.com</a>
+        </div>
+        <ul class="nav-right">
+            <li><a href="https://github.com/ByantesS21">Works</a></li>
+            <li><a href="#resume">Resume</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
-    </nav>
+    </nav> -->
+
     <canvas id="networkCanvas"></canvas>
 
-    <div class="ui-wrapper">
-        <div class="glass-card">
-            <h1>BYANTES • DEV</h1>
-            <p>Shipping Web Apps & Smart Contracts</p>
+
+    <main class="hero-container">
+
+
+        <div class="hero-card">
+
+            <div class="avatar-wrapper">
+                <div class="avatar-circle">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ByantesDev&top=dreads01&facialHair=beardLight&clothing=hoodie&backgroundColor=e0f2fe&eyes=wink&mouth=smile&skin=light"
+                        alt="Byantes" />
+                </div>
+            </div>
+
+            <h3 class="greeting">Hi, I'm Byantes </h3>
+
+            <h1 class="headline">
+                Building digital<br>
+                products, AI workspaces,<br>
+                and <span class="highlight">experiences.</span>
+            </h1>
+
+            <p class="sub-headline">
+                A Creative Technologist and Indie Hacker.<br>
+                I specialize in UI/UX Design, Local LLM Integration,<br>
+                and Web Development.
+            </p>
+
+            <a href="#contact" class="btn-pill">CONNECT WITH ME</a>
+            <a href="#resume" class="rbtn-pill">RESUME</a>
         </div>
-    </div>
+
+    </main>
 
     <script src="script.js"></script>
 </body>
